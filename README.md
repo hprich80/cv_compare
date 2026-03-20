@@ -2,53 +2,59 @@
 
 ![PyPI version](https://img.shields.io/pypi/v/cv_compare.svg)
 
-Tool to quickly compare the performance of a set of baseline ML methodologies. 
+Tool to quickly compare the performance of a set of baseline ML methodologies using cross-validation.
 
-* [GitHub](https://github.com/hprich80/cv_compare/) | [PyPI](https://pypi.org/project/cv_compare/) | [Documentation](https://hprich80.github.io/cv_compare/)
-* Created by [Harry Hesketh-Prichard](https://audrey.feldroy.com/) | GitHub [@hprich80](https://github.com/hprich80) | PyPI [@hprich80](https://pypi.org/user/hprich80/)
+* [GitHub](https://github.com/hprich80/cv_compare/) | [PyPI](https://pypi.org/project/cv_compare/)
+* Created by [Harry Hesketh-Prichard](https://github.com/hprich80) | GitHub [@hprich80](https://github.com/hprich80) | PyPI [@hprich80](https://pypi.org/user/hprich80/)
 * MIT License
 
-## Features
+## Installation
+```bash
+pip install cv_compare
+```
 
-* TODO
+## Usage
+```python
+from cv_compare import cv_compare
+from sklearn.datasets import make_classification
 
-## Documentation
+X, y = make_classification(n_samples=500, random_state=1)
 
-Documentation is built with [Zensical](https://zensical.org/) and deployed to GitHub Pages.
+results = cv_compare(X, y, task='classification')
 
-* **Live site:** https://hprich80.github.io/cv_compare/
-* **Preview locally:** `just docs-serve` (serves at http://localhost:8000)
-* **Build:** `just docs-build`
+results.summary_table   # ranked table of mean scores
+results.plot()          # boxplot of CV score distributions
+```
 
-API documentation is auto-generated from docstrings using [mkdocstrings](https://mkdocstrings.github.io/).
+## Arguments
 
-Docs deploy automatically on push to `main` via GitHub Actions. To enable this, go to your repo's Settings > Pages and set the source to **GitHub Actions**.
+| Argument | Type | Default | Description |
+|---|---|---|---|
+| X | array-like | required | Feature matrix |
+| y | array-like | required | Target vector |
+| model_task | str | `'classification'` | `'classification'` or `'regression'` |
+| models | list | `None` | Replace default models with a custom list |
+| add_models | list | `None` | Append models to the default list |
+| random_state | int | `1` | Random seed |
+| scaler | bool | `True` | Apply StandardScaler to each pipeline |
+| cv_scoring | str | `None` | Sklearn scoring metric. Defaults to `'accuracy'` for classification and `'neg_root_mean_squared_error'` for regression |
+
+## Models included
+
+**Classification:** KNN, Logistic Regression, Decision Tree, Random Forest, Bagging (DT), Bagging (RF), AdaBoost, Gradient Boosting, Voting Classifier
+
+**Regression:** Linear Regression, Decision Tree, Random Forest, Bagging (DT), Bagging (RF), AdaBoost, Gradient Boosting, Voting Regressor
 
 ## Development
-
-To set up for local development:
-
 ```bash
-# Clone your fork
-git clone git@github.com:your_username/cv_compare.git
+git clone git@github.com:hprich80/cv_compare.git
 cd cv_compare
-
-# Install in editable mode with live updates
-uv tool install --editable .
+pip install -e .
 ```
-
-This installs the CLI globally but with live updates - any changes you make to the source code are immediately available when you run `cv_compare`.
 
 Run tests:
-
 ```bash
-uv run pytest
-```
-
-Run quality checks (format, lint, type check, test):
-
-```bash
-just qa
+pytest
 ```
 
 ## Author

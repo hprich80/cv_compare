@@ -20,8 +20,9 @@ classifiers = [
 ]
 license = {text = "MIT"}
 dependencies = [
-  "typer",
-  "rich",
+    "matplotlib",
+    "pandas",
+    "scikit_learn"
 ]
 requires-python = ">= 3.12"
 
@@ -51,9 +52,6 @@ bugs = "https://github.com/hprich80/cv_compare/issues"
 changelog = "https://github.com/hprich80/cv_compare/releases"
 documentation = "https://hprich80.github.io/cv_compare/"
 homepage = "https://github.com/hprich80/cv_compare"
-
-[project.scripts]
-cv_compare = "cv_compare.cli:app"
 
 [tool.ty]
 # All rules are enabled as "error" by default; no need to specify unless overriding.
