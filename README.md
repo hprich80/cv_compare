@@ -62,3 +62,25 @@ pytest
 cv_compare was created in 2026 by Harry Hesketh-Prichard.
 
 Built with [Cookiecutter](https://github.com/cookiecutter/cookiecutter) and the [audreyfeldroy/cookiecutter-pypackage](https://github.com/audreyfeldroy/cookiecutter-pypackage) project template.
+
+## TODO
+
+### Bug fixes
+- [ ] Deduplicate model names where class name collision occurs e.g. `BaggingClassifier`
+
+### New features
+- [ ] Add `n_splits` as a user argument (currently hardcoded to 6)
+- [ ] Add `best()` method to `CVResults` returning the top performing model name and score
+- [ ] Add `worst()` method to `CVResults`
+- [ ] Add `to_csv(path)` method to `CVResults` for exporting results
+
+### Testing
+- [ ] Improve test coverage above 50% threshold
+- [ ] Add tests for `CVResults` methods individually
+
+### Documentation
+- [ ] Set up mkdocs documentation site
+- [ ] Add usage examples with real dataset to README
+
+### Packaging
+- [ ] Remove Python 3.14 from CI matrix until released
