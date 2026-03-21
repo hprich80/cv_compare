@@ -195,7 +195,7 @@ def cv_compare(
     for name, pipeline in models:
         cv_results = cross_val_score(pipeline, X, y, cv=kf, scoring=cv_scoring)
         results.append((name, cv_results))
-    names, scores = zip(*results, strict = False)
+    names, scores = zip(*results, strict=False)
 
     # Generate results DF
     summary_table = pd.DataFrame(
