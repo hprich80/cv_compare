@@ -1,8 +1,9 @@
 """Tests for `cv_compare` package."""
 
-from cv_compare import cv_compare
 from sklearn.datasets import make_classification, make_regression
 from sklearn.tree import DecisionTreeClassifier
+
+from cv_compare import cv_compare
 
 
 def test_import():

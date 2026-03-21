@@ -4,24 +4,24 @@ Functions for comparing baseline ML models using cross-validation.
 
 import matplotlib.pyplot as plt
 import pandas as pd
-from sklearn.model_selection import KFold, cross_val_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression, LinearRegression
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 from sklearn.ensemble import (
-    RandomForestClassifier,
-    BaggingClassifier,
     AdaBoostClassifier,
-    GradientBoostingClassifier,
-    VotingClassifier,
-    RandomForestRegressor,
-    BaggingRegressor,
     AdaBoostRegressor,
+    BaggingClassifier,
+    BaggingRegressor,
+    GradientBoostingClassifier,
     GradientBoostingRegressor,
+    RandomForestClassifier,
+    RandomForestRegressor,
+    VotingClassifier,
     VotingRegressor,
 )
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.model_selection import KFold, cross_val_score
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
 
 
 class CvCompareOutput:
@@ -103,25 +103,19 @@ def cv_compare(
         Object containing scores, tables and a plot method (boxplot comparison of models)
     """
     if model_task not in ("classification", "regression"):
-        raise ValueError(
-            f"model_task must be either 'classification' or 'regression', got {model_task}"
-        )
+        raise ValueError(f"model_task must be either 'classification' or 'regression', got {model_task}")
 
     if len(X) != len(y):
         raise ValueError(f"len(X) != len(y) : len(X) = {len(X)}, len(y) = {len(y)}")
 
     if len(X) < n_splits:
-        raise ValueError(
-            f"Fewer sample observations than n_splits : len(X) = {len(X)}, n_splits = {n_splits}"
-        )
+        raise ValueError(f"Fewer sample observations than n_splits : len(X) = {len(X)}, n_splits = {n_splits}")
 
     if models is not None and not isinstance(models, list):
         raise TypeError(f"Expected list of 'models', got {type(models).__name__}")
 
     if add_models is not None and not isinstance(add_models, list):
-        raise TypeError(
-            f"Expected list of 'add_models', got {type(add_models).__name__}"
-        )
+        raise TypeError(f"Expected list of 'add_models', got {type(add_models).__name__}")
 
     # Define scoring methodology
     if cv_scoring is None:
@@ -144,15 +138,11 @@ def cv_compare(
                 random_state=random_state,
             ),
             BaggingClassifier(
-                estimator=RandomForestClassifier(
-                    n_estimators=50, random_state=random_state
-                ),
+                estimator=RandomForestClassifier(n_estimators=50, random_state=random_state),
                 random_state=random_state,
             ),
             AdaBoostClassifier(random_state=random_state),
-            GradientBoostingClassifier(
-                subsample=0.8, max_features="sqrt", random_state=random_state
-            ),
+            GradientBoostingClassifier(subsample=0.8, max_features="sqrt", random_state=random_state),
             VotingClassifier(
                 [
                     (
@@ -174,15 +164,11 @@ def cv_compare(
                 random_state=random_state,
             ),
             BaggingRegressor(
-                estimator=RandomForestRegressor(
-                    n_estimators=50, random_state=random_state
-                ),
+                estimator=RandomForestRegressor(n_estimators=50, random_state=random_state),
                 random_state=random_state,
             ),
             AdaBoostRegressor(random_state=random_state),
-            GradientBoostingRegressor(
-                subsample=0.8, max_features=0.2, random_state=random_state
-            ),
+            GradientBoostingRegressor(subsample=0.8, max_features=0.2, random_state=random_state),
             VotingRegressor(
                 [
                     ("lr", LinearRegression()),
@@ -198,11 +184,7 @@ def cv_compare(
     models = [
         (
             type(m).__name__,
-            Pipeline(
-                [("scaler", StandardScaler()), ("model", m)]
-                if scaler
-                else [("model", m)]
-            ),
+            Pipeline([("scaler", StandardScaler()), ("model", m)] if scaler else [("model", m)]),
         )
         for m in raw_models
     ]
@@ -213,7 +195,7 @@ def cv_compare(
     for name, pipeline in models:
         cv_results = cross_val_score(pipeline, X, y, cv=kf, scoring=cv_scoring)
         results.append((name, cv_results))
-    names, scores = zip(*results)
+    names, scores = zip(*results, strict = False)
 
     # Generate results DF
     summary_table = pd.DataFrame(
